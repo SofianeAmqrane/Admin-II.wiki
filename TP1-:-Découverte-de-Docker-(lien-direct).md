@@ -10,22 +10,49 @@ Date de réalisation : 05/02/26
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
 
+- Après l’exécution de docker run hello-world, Docker a téléchargé l’image depuis Docker Hub (car elle n’était pas en local), puis a créé et exécuté un container qui affiche le message de test.
+
 ### 1.2.  Observer un container
 
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
 1. Quel est son identifiant ? 
+
+- 6835627d51f9
+
 2. Quel est son nom ? 
+
+- musing_lichterman
+
 3. Quel est son état ? 
+
+- Exited (0) (le programme s'est exécuté puis arrêté)
+
 4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
+
+- hello-world
+
 5. Quelle commande le container a-t-il exécuté? 
+
+- "/hello"
+
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
+
+- je n'ai installer Docker Desktop
 
 ### 1.3. Les images 
 
 1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
-2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
+
+- La commande docker image ls affiche : le nom du repository, le tag, l’ID de l’image, la date de création et sa taille et le lien observé auparavant c'est qu'on retrouve l’image hello-world téléchargée à la question 1.1 qui a servi à créer le container observé en 1.2.
+
+2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique. 
+
+- /
+ 
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
+
+- docker rmi hello-world
 
 ## 2. Utiliser un container
 
