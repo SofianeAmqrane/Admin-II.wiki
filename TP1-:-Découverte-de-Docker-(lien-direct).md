@@ -59,23 +59,49 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 ### 2.1. Interagir avec un container
 
 1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
+
+- -i permet de garder l’entrée standard ouverte, et -t crée un terminal interactif. Cela permet d’utiliser le shell du container.
+
 2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
-3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
+
+- bash
+
+3. Dans le container, quels sont les processus présents?  Et leurs PIDs?
+
+- Il y a principalement le processus bash avec le PID 1 et la commande ps aux avec le PID 10 
+ 
 4. Avec quel utilisateur êtes-vous loggé? 
+
+- root
+
 5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+
+- /
 
 ### 2.2. Inspecter un container
 
 
 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
+
+- 172.17.0.2
+
 2.  Votre container a-t'il des **ports** ouverts?  
 
+- aucun port
 
 ### 2.3. Faire tourner un service dans un container
 
 
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+
+Lors du premier lancement (docker run -d --name mon-serveur-web nginx), le container Nginx tourne sans redirection de port. Dans docker ps, la colonne PORTS est vide, ce qui signifie que le serveur Nginx est accessible uniquement à l’intérieur du container : 
+
+<img width="682" height="144" alt="image" src="https://github.com/user-attachments/assets/a371dbec-6ffe-4c54-98f3-5deea561f836" />
+
+Après avoir relancé le container avec la commande docker run -d -p 80:80 --name mon-serveur-web nginx, la colonne PORTS affiche 0.0.0.0:80->80/tcp. Cela indique que le port 80 de l’hôte est redirigé vers le port 80 du container, rendant le serveur accessible depuis l’extérieur.
+
+<img width="686" height="142" alt="image" src="https://github.com/user-attachments/assets/8731209b-c832-4cfa-b38c-98c13e4ec7c9" />
 
 
 ## 3. Construire des images
